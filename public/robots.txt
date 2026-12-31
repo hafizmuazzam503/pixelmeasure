@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixelmeasure.pages.dev/sitemap.xml
