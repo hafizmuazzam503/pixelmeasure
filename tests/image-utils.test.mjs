@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{aspectRatio,fitDimensions,formatBytes,validImageFile}from'../src/image-utils.js';
+test('reduces common aspect ratios',()=>assert.equal(aspectRatio(1920,1080).simplified,'16:9'));
+test('returns decimal ratio',()=>assert.equal(aspectRatio(1080,1350).decimal,0.8));
+test('fits dimensions without distortion',()=>assert.deepEqual(fitDimensions(4000,3000,1200,1200),{width:1200,height:900}));
+test('fits portrait dimensions',()=>assert.deepEqual(fitDimensions(1000,2000,800,800),{width:400,height:800}));
+test('free sizing uses requested dimensions',()=>assert.deepEqual(fitDimensions(400,300,800,600,false),{width:800,height:600}));
+test('rejects invalid dimensions',()=>assert.throws(()=>aspectRatio(0,10)));
+test('formats bytes',()=>assert.equal(formatBytes(1048576),'1.00 MB'));
+test('accepts supported image types',()=>assert.equal(validImageFile({type:'image/png'}),true));
+test('rejects non-image types',()=>assert.equal(validImageFile({type:'application/pdf'}),false));
